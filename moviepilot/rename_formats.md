@@ -23,18 +23,23 @@
 | 类别 | 变量 |
 |---|---|
 | 标题身份 | `title` `en_title` `original_title` `name` `en_name` `original_name` `year` `title_year` `type` `category` `customization` |
-| 剧集 | `season` `season_fmt` `season_episode` `episode` `part` `total_episodes` `episode_title` `episode_date` |
+| 剧集 | `season` `season_fmt` `season_episode` `episode` `part` `variant`（内容变体：`Plus` / `Pure` / `Extra` / `Preview` / `Special`…，**正片为空**）`total_episodes` `episode_title` `episode_date` |
 | 规格 | `webSource`（平台）`resourceType`（WEB-DL/BluRay/REMUX）`videoFormat`（2160p）`videoCodec` `videoBit` `audioCodec` `effect`（HDR/DIY/HQ）`edition` `resource_term` `fps` `releaseGroup` |
 | 数据源 ID | `tmdbid` `imdbid` `doubanid` `bangumiid` `anilistid` |
 | 其它 | `fileExt`（**必须留在末段**）`vote_average` `actors` `overview` `season_year` `instance_name` |
 
-### 三个已知坑（均为实测）
+### 四个已知坑（均为实测）
 
 1. **`resolution` 是恒空的死变量** —— 不在上下文里，写了也不输出（分辨率请用 `videoFormat`）。
 2. **帧率正则不认小数点** —— MP 的 `_fps_re = r"(\d{2,3})(?=FPS)"` 会把 `23.976fps` 截成 **`976`**。
    所以写帧率必须加区间保护：`{% if fps and fps|int >= 50 and fps|int <= 120 %}.{{fps}}fps{% endif %}`。
 3. **`audioCodec` 会被「媒体数据补充」覆盖** —— 插件对该键是特例：现有值不以「数字.数字」结尾就放行探测值覆盖，
    因此种子名里的 `2Audio(s)` 标记可能被冲掉（`DDP 5.1 2Audio` → 被覆盖；`DDP 5.1`、`…7.1` → 保留）。
+
+4. **`variant` 不能裸写** —— 正片该值为空，Jinja 会把空值渲染成字面量 `None`（`…S04E18.None.2160p…`）。
+   必须包条件：`{% if variant %}.{{variant}}{% endif %}`。标签会参与 MP 的**反解析**（`加更`→`Plus`、`花絮`→`Extra`），
+   因此 `latest` 覆盖隔离与媒体库同步能认回同一变体；自定义标签不在内置映射表里时，反解析会得到原文或未知值，谨慎使用。
+   中文标签可读性更好，但模板里要自带映射字典（见 `rename_formats.json` 的 `TV_RENAME_FORMAT` 现值）。
 
 ## 三、同步 SOP（改完格式必须做）
 
@@ -62,3 +67,4 @@ python3 /config/agent/tools/gh_rename_formats.py push --message "chore(rename): 
 | 日期 | 变更 |
 |---|---|
 | 2026-10-10 | 首次入库：四个键的快照。当日对电影/电视剧格式做了两轮调整 —— ① 质量/规格段补充 `webSource`（平台）、`videoCodec`、`audioCodec`，删除恒空的 `resolution` 段；② 新增 `fps` 段并加 `50–120` 区间保护（规避 `23.976fps → 976` 的解析缺陷） |
+| 2026-12-07 | 电视剧格式加入综艺衍生内容中文标签：在 `season_episode` 与 `part` 之后插入 `{% if variant %}` 条件段，把 `Plus`/`Pure`/`Extra`/`Preview`/`Special` 等映射为 `加更`/`纯享`/`花絮`/`抢先`/`特辑`（未知标签回落英文）；正片名不变。同步 `rename_formats.json`。 |
