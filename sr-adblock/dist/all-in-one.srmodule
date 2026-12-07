@@ -7,13 +7,13 @@
 #!category=去广告
 #!tag=去广告,解锁
 #!raw-url=https://raw.githubusercontent.com/zkmydgth/customize/main/sr-adblock/dist/all-in-one.srmodule
-#!date=2026-12-06
+#!date=2026-12-07
 
 # ============================================================
 #  Shadowrocket 适配版 · 自动生成，请勿手工修改
 #  上游日期: 2026-11-25 21:36:48
-#  生成时间: 2026-12-06 01:34:25 UTC
-#  保留统计: Rule 2873 / URL Rewrite 1018 / Map Local 714 / Script 607 / MITM 1331 hosts
+#  生成时间: 2026-12-07 01:48:26 UTC
+#  保留统计: Rule 2872 / URL Rewrite 1018 / Map Local 714 / Script 607 / MITM 1331 hosts
 #  已剔除 [General] 1 条（SR 不支持）
 #  已剔除 [Header Rewrite] 1 条（SR 不支持）
 #  已剔除 [Body Rewrite] 96 条（SR 不支持）
@@ -118,7 +118,6 @@ DOMAIN-SUFFIX,log.aliyuncs.com,REJECT
 DOMAIN-SUFFIX,zlsdk.1rtb.net,REJECT
 DOMAIN-SUFFIX,cdntips.net,REJECT
 DOMAIN-SUFFIX,tfogc.com,REJECT
-AND,((NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))),(NOT,((DOMAIN,vod-settings.volcvod.com))),(NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))),(OR,((DOMAIN-KEYWORD,volc)))),REJECT
 DOMAIN-KEYWORD,umeng,REJECT
 DOMAIN-SUFFIX,1a-1791.com,REJECT
 DOMAIN-SUFFIX,rumble.com,REJECT

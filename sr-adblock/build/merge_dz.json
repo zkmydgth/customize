@@ -6,9 +6,9 @@
   "map_local": 0,
   "mitm_added": 120,
   "mitm_total": 1160,
-  "bytes": 476688,
+  "bytes": 476504,
   "counts": {
-    "Rule": 2873,
+    "Rule": 2872,
     "URL Rewrite": 1011,
     "Map Local": 714,
     "Script": 380,
