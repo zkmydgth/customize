@@ -6,6 +6,8 @@
 退出码 1 = 结构不合格。
 """
 import argparse
+import json
+import os
 import re
 import sys
 
@@ -26,6 +28,23 @@ def load(path):
         if cur and line.strip() and not line.lstrip().startswith("#"):
             secs[cur].append(line)
     return secs
+
+
+def check_body_rewrite_count(body_rules):
+    """Body Rewrite 条数断言：与本次构建一致（不写死，上游会增删）"""
+    expect = None
+    rep = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       "build", "assemble.json")
+    if os.path.exists(rep):
+        try:
+            with open(rep, encoding="utf-8") as f:
+                expect = json.load(f).get("script_rules")
+        except Exception:
+            expect = None
+    if expect is not None:
+        return (len(body_rules) == expect,
+                "Body Rewrite 脚本数 %d != 本次构建的 %d" % (len(body_rules), expect))
+    return (len(body_rules) >= 90, "Body Rewrite 脚本数异常: %d" % len(body_rules))
 
 
 def main():
@@ -51,7 +70,10 @@ def main():
     need(len(secs.get("Script", [])) > 300, "Script 条数异常: %d" % len(secs.get("Script", [])))
 
     body_rules = [l for l in secs.get("Script", []) if l.startswith("body-rewrite-")]
-    need(len(body_rules) == 96, "Body Rewrite 脚本数 %d != 96" % len(body_rules))
+    # 条数不能写死：上游 Body Rewrite 规则集会增删（2026-12 上游 96 → 98）。
+    # 断言「与本次构建产出的规则数一致」，build/assemble.json 缺失时退回下限。
+    ok, msg = check_body_rewrite_count(body_rules)
+    need(ok, msg)
     need(all("script-path=" in l for l in body_rules), "有脚本行缺 script-path")
     need(all("requires-body=1" in l for l in body_rules), "有脚本行缺 requires-body=1")
 

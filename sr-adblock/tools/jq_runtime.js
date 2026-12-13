@@ -128,6 +128,54 @@ var JQRT = (function () {
       }
     }
 
+    // 路径模式求值（jq 的 path() 语义）：返回相对于 v 的具体路径列表。
+    // pths 只认「简单路径」（.a / .a[0] / .a[] / .a? / .a,.b），
+    // 认不了「带过滤器的路径」如 .items[] | select(.category == "group")。
+    // 上游 2026-12 版新增了这种写法（del 删广告卡片），不支持会在差分测试里判 FAIL。
+    function pathEval(n, v) {
+      switch (n.t) {
+        case 'id': return [[]];
+        case 'field':
+          if (v !== null && v !== undefined && !isObj(v)) throw new Error('badpath');
+          return [[n.n]];
+        case 'index': {
+          var ix = ev(n.e, v)[0];
+          if (v !== null && v !== undefined) {
+            if (Array.isArray(v) && typeof ix !== 'number') throw new Error('badpath');
+            if (isObj(v) && typeof ix === 'number') throw new Error('badpath');
+          }
+          return [[ix]];
+        }
+        case 'iter': {
+          var r = [];
+          if (Array.isArray(v)) { for (var i = 0; i < v.length; i++) r.push([i]); }
+          else if (isObj(v)) { for (var k in v) r.push([k]); }
+          else throw new Error('iter');
+          return r;
+        }
+        case 'opt': return pathEval(n.e, v);
+        case 'comma': return pathEval(n.l, v).concat(pathEval(n.r, v));
+        case 'pipe': {
+          var lp = pathEval(n.l, v);
+          // 右侧是 select(...)：在路径模式下它筛选「左侧产生的路径」，而不是筛选值
+          if (n.r && n.r.t === 'call' && n.r.f === 'select') {
+            var cond = n.r.args[0], res = [];
+            for (var i2 = 0; i2 < lp.length; i2++) {
+              if (truthy(ev(cond, gp(v, lp[i2]))[0])) res.push(lp[i2]);
+            }
+            return res;
+          }
+          var out = [], base = lp;
+          for (var i3 = 0; i3 < base.length; i3++) {
+            var sv = gp(v, base[i3]), rp = pathEval(n.r, sv);
+            for (var j = 0; j < rp.length; j++) out.push(base[i3].concat(rp[j]));
+          }
+          return out;
+        }
+        default: throw new Error('badpath');
+      }
+    }
+
     function bin(n, v) {
       var op = n.op;
       if (op === 'and') return [truthy(ev(n.l, v)[0]) && truthy(ev(n.r, v)[0])];
@@ -199,7 +247,13 @@ var JQRT = (function () {
           return _so;
         }
         case 'del': {
-          var ps = pths(A[0], v, true), out = v;
+          var ps, out = v;
+          try {
+            ps = pths(A[0], v, true);
+          } catch (e) {
+            // 带过滤器的路径（如 .items[] | select(...)）→ 路径模式求值
+            ps = pathEval(A[0], v);
+          }
           // 同一父级下的数组下标必须降序删，否则前一次删除会让后一次错位
           ps.sort(function (a, b) {
             var n = Math.min(a.length, b.length);
