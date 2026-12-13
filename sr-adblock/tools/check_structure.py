@@ -29,6 +29,34 @@ def load(path):
     return secs
 
 
+def _upstream_candidates():
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return [os.path.join(here, "..", ".cache", "upstream.module"),
+            "/tmp/upstream.module",
+            os.path.join(here, "..", ".cache", "upstream.srmodule")]
+
+
+def check_tinygif_count(urw):
+    """reject-tinygif 条数断言：应与上游的 tiny-gif Map Local 条数一致
+
+    上游条数会波动（2026-12 为 101），写死阈值只留 1 条余量 → 上游一改就误报。
+    """
+    got = sum(1 for l in urw if l.endswith("reject-tinygif"))
+    for path in _upstream_candidates():
+        if not os.path.exists(path):
+            continue
+        try:
+            with open(path, encoding="utf-8", errors="ignore") as f:
+                want = sum(1 for l in f if "data-type=tiny-gif" in l)
+        except Exception:
+            continue
+        if want:
+            return (got == want,
+                    "reject-tinygif 条数 %d != 上游 tiny-gif %d（Map Local 转换丢失/多出）"
+                    % (got, want))
+    return (got >= 50, "reject-tinygif 条数异常: %d" % got)
+
+
 def check_body_rewrite_count(body_rules):
     """Body Rewrite 条数断言：与本次构建产出的规则数一致（不写死，上游会增删）
 
@@ -124,8 +152,10 @@ def main():
     need(not bad_ml, "Map Local 段疑似混入 Rule 语法: %d 条" % len(bad_ml))
 
     urw = secs.get("URL Rewrite", [])
-    need(sum(1 for l in urw if l.endswith("reject-tinygif")) >= 100,
-         "reject-tinygif 条数不足（Map Local 转换丢失）")
+    # reject-tinygif 条数不能写死（上游 101 条，余量只有 1 条就会误报）：
+    # 基准取上游模块里的 tiny-gif Map Local 条数；找不到上游时退回宽松下限。
+    ok, msg = check_tinygif_count(urw)
+    need(ok, msg)
 
     if fails:
         print("STRUCTURE FAIL:")

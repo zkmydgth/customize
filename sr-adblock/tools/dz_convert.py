@@ -82,7 +82,7 @@ def clean_script(line):
     # 不能走下面的「名称=type」规范化——否则会把 `requires-body=1` 改成
     # `requires-body = 1`，SR 解析失败（2026-11-07 实测 6 条微博脚本受影响）
     if re.match(r"^http-(request|response)\s", line.strip()):
-        return line
+        return _fix_script_url(line)
     # 规范「名称=type」为「名称 = type」
     # 注意名称可能含空格（如 `AI Remove Background-Collart=type=...`），
     # 所以不能要求名称无空格，只需匹配到第一个 `=`
@@ -91,7 +91,21 @@ def clean_script(line):
     line = re.sub(r",?\s*argument=[^,]*", "", line)
     line = re.sub(r"requires-body=(true|1)\b", "requires-body=1", line, flags=re.I)
     line = re.sub(r",\s*,", ",", line)
-    return line.rstrip(" ,")
+    return _fix_script_url(line.rstrip(" ,"))
+
+
+def _fix_script_url(line):
+    """github.com/<o>/<r>/raw/... → raw 直链（会 302，SR 是否跟随不确定）
+
+    2026-12-13 审计发现：主模块走 convert.py（已调用 repair.fix_script_url），
+    但 dz 来源的 19 条脚本仍指向 github.com（302），两处逻辑漂移。
+    """
+    try:
+        from repair import fix_script_url
+    except Exception:
+        return line
+    new, _ch, _why = fix_script_url(line)
+    return new
 
 
 ALLOW_ACTION = ("reject", "reject-200", "reject-img", "reject-dict", "reject-tinygif")
