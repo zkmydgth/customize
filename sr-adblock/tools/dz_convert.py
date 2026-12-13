@@ -16,6 +16,10 @@ import argparse
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import repair  # noqa: E402
 
 SEC_RE = re.compile(r"^\[([^\]]+)\]\s*$")
 UNLOCK_RE = re.compile(r"解锁|破解|会员|vip|premium|专业版|订阅|内购|高级版|unlock|crack", re.I)
@@ -190,7 +194,9 @@ def parse(path, out, stats):  # noqa: C901
             v = t.split("=", 1)[1] if "=" in t else t
             v = re.sub(r"%APPEND%|%INSERT%", "", v, flags=re.I)
             for h in v.split(","):
-                h = h.strip().lower()
+                # 统一走 repair.fix_hostname（去 %APPEND%/空白/大小写/重复点/尾点），
+                # 避免与 convert.py 的清洗口径漂移（2026-12-13 审计：同一逻辑两份实现必然漂移）
+                h = repair.fix_hostname(h)[0]
                 if not h or h.startswith("-"):      # SR 不支持负号排除
                     if h.startswith("-"):
                         stats["mitm_negated"].append(h)

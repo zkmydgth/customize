@@ -26,6 +26,23 @@ var JQRT = (function () {
     return a === b;
   }
   function clone(o) { return o === undefined ? null : JSON.parse(JSON.stringify(o)); }
+  // jq 的路径类型检查：数组只能用数字下标，对象只能用字符串键
+  function check_path_types(v, p, op) {
+    var cur = v;
+    for (var i = 0; i < p.length; i++) {
+      var k = p[i];
+      if (cur === null || cur === undefined) return;
+      if (Array.isArray(cur)) {
+        if (typeof k !== 'number') throw new Error(op + ': index');
+      } else if (isObj(cur)) {
+        if (typeof k !== 'string') throw new Error(op + ': index');
+      } else {
+        throw new Error(op + ': index');
+      }
+      cur = cur[k];
+    }
+  }
+
   function gp(v, p) {
     for (var i = 0; i < p.length; i++) {
       if (v === null || v === undefined) return null;
@@ -196,10 +213,23 @@ var JQRT = (function () {
           if (Array.isArray(a) && Array.isArray(b)) return [a.concat(b)];
           if (isObj(a) && isObj(b)) { var c = clone(a); for (var k in b) c[k] = b[k]; return [c]; }
           throw new Error('add');
-        case '-': return [a - b];
-        case '*': return [a * b];
-        case '/': return [a / b];
-        case '%': return [a % b];
+        case '-':
+          if (typeof a !== 'number' || typeof b !== 'number') throw new Error('sub');
+          return [a - b];
+        case '*':
+          // jq：string * number = 重复；其余必须都是 number
+          if (typeof a === 'string' && typeof b === 'number') return [b <= 0 ? '' : new Array(b + 1).join(a)];
+          if (typeof b === 'string' && typeof a === 'number') return [a <= 0 ? '' : new Array(a + 1).join(b)];
+          if (typeof a !== 'number' || typeof b !== 'number') throw new Error('mul');
+          return [a * b];
+        case '/':
+          if (typeof a !== 'number' || typeof b !== 'number') throw new Error('div');
+          if (b === 0) throw new Error('div-zero');
+          return [Math.trunc(a / b) === a / b ? a / b : a / b];
+        case '%':
+          if (typeof a !== 'number' || typeof b !== 'number') throw new Error('mod');
+          if (b === 0) throw new Error('mod-zero');
+          return [a % b];
       }
       throw new Error('op ' + op);
     }
@@ -214,7 +244,12 @@ var JQRT = (function () {
           if (isObj(v)) return [Object.keys(v).length];
           if (typeof v === 'number') return [Math.abs(v)];
           throw new Error('length');
-        case 'keys': return [Array.isArray(v) ? v.map(function (_, i) { return i; }) : Object.keys(v)];
+        case 'keys': {
+          if (v === null || v === undefined) throw new Error('keys');
+          if (Array.isArray(v)) return [v.map(function (_, i) { return i; })];
+          if (isObj(v)) return [Object.keys(v)];
+          throw new Error('keys');
+        }
         case 'empty': return [];
         case 'not': return [!truthy(v)];
         case 'type': return [v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v === 'object' ? 'object' : typeof v];
@@ -225,15 +260,48 @@ var JQRT = (function () {
           throw new Error('tonumber');
         }
         case 'tojson': return [JSON.stringify(v)];
-        case 'fromjson': return [JSON.parse(v)];
-        case 'add': return [Array.isArray(v) ? v.reduce(function (a, b) { return jqadd(a, b); }, null) : v];
+        case 'fromjson': {
+          if (typeof v !== 'string') throw new Error('fromjson');
+          return [JSON.parse(v)];
+        }
+        case 'add': {
+          if (v === null || v === undefined) throw new Error('add');
+          if (Array.isArray(v)) return [v.reduce(function (a, b) { return jqadd(a, b); }, null)];
+          if (isObj(v)) {
+            var ks = Object.keys(v);
+            if (!ks.length) return [null];
+            return [ks.map(function (k) { return v[k]; })
+                         .reduce(function (a, b) { return jqadd(a, b); }, null)];
+          }
+          throw new Error('add');
+        }
         case 'sort': return [clone(v).sort(cmpv)];
         case 'unique': { var s = clone(v).sort(cmpv), u = []; s.forEach(function (x) { if (!u.length || !eq(u[u.length - 1], x)) u.push(x); }); return [u]; }
-        case 'reverse': return [clone(v).reverse()];
-        case 'first': return Array.isArray(v) ? (v.length ? [v[0]] : []) : [v];
-        case 'last': return Array.isArray(v) ? (v.length ? [v[v.length - 1]] : []) : [v];
-        case 'min': return [clone(v).sort(cmpv)[0]];
-        case 'max': { var t = clone(v).sort(cmpv); return [t[t.length - 1]]; }
+        case 'reverse': {
+          if (v === null || v === undefined) return [[]];
+          if (!Array.isArray(v)) throw new Error('index');
+          return [clone(v).reverse()];
+        }
+        case 'first': {
+          if (v === null || v === undefined) return [null];
+          if (!Array.isArray(v)) throw new Error('index');
+          return [v.length ? v[0] : null];
+        }
+        case 'last': {
+          if (v === null || v === undefined) return [null];
+          if (!Array.isArray(v)) throw new Error('index');
+          return [v.length ? v[v.length - 1] : null];
+        }
+        case 'min': {
+          if (!Array.isArray(v)) throw new Error('min');
+          var mn = clone(v).sort(cmpv);
+          return [mn.length ? mn[0] : null];
+        }
+        case 'max': {
+          if (!Array.isArray(v)) throw new Error('max');
+          var t = clone(v).sort(cmpv);
+          return [t.length ? t[t.length - 1] : null];
+        }
         case 'map': {
           var o = [];
           if (Array.isArray(v)) { v.forEach(function (x) { o = o.concat(ev(A[0], x)); }); }
@@ -270,6 +338,7 @@ var JQRT = (function () {
         }
         case 'delpaths': {
           var pl = av(0) || [], out2 = v;
+          pl.forEach(function (p) { check_path_types(out2, p, 'delpaths'); });
           pl.slice().sort(function (a, b) { return b.length - a.length; });
           pl.forEach(function (p) { out2 = dp(out2, p); });
           return [out2];
@@ -281,8 +350,26 @@ var JQRT = (function () {
           if (isObj(v)) { if (typeof hk !== 'string') throw new Error('has'); return [Object.prototype.hasOwnProperty.call(v, hk)]; }
           throw new Error('has');
         }
-        case 'getpath': return [gp(v, av(0) || [])];
-        case 'setpath': return [sp(v, av(0) || [], av(1))];
+        case 'getpath': {
+          var pth = av(0) || [], cur = v;
+          for (var gi = 0; gi < pth.length; gi++) {
+            if (cur === null || cur === undefined) return [null];
+            var kk = pth[gi];
+            if (Array.isArray(cur)) {
+              if (typeof kk !== 'number') throw new Error('index');
+              cur = cur[kk];
+            } else if (isObj(cur)) {
+              if (typeof kk !== 'string') throw new Error('index');
+              cur = cur[kk];
+            } else throw new Error('index');
+          }
+          return [cur === undefined ? null : cur];
+        }
+        case 'setpath': {
+          var spath = av(0) || [];
+          check_path_types(v, spath, 'setpath');
+          return [sp(v, spath, av(1))];
+        }
         case 'with_entries': {
           var ent;
           // jq：空数组返回 {}，非空数组报错（Cannot use number as object key）
@@ -303,15 +390,47 @@ var JQRT = (function () {
         }
         case 'startswith': if (typeof v !== 'string' || typeof av(0) !== 'string') throw new Error('startswith'); return [v.indexOf(av(0)) === 0];
         case 'endswith': if (typeof v !== 'string' || typeof av(0) !== 'string') throw new Error('endswith'); return [v.indexOf(av(0), v.length - String(av(0)).length) !== -1];
-        case 'contains': return [Array.isArray(v) ? v.some(function (x) { return eq(x, av(0)); }) : String(v).indexOf(String(av(0))) !== -1];
-        case 'split': return [String(v).split(String(av(0)))];
-        case 'join': return [(v || []).join(av(0))];
+        case 'contains': {
+          var o = av(0);
+          if (typeof v === 'string' && typeof o === 'string') return [v.indexOf(o) !== -1];
+          if (Array.isArray(v) && Array.isArray(o)) {
+            return [o.every(function (y) { return v.some(function (x) { return eq(x, y); }); })];
+          }
+          if (isObj(v) && isObj(o)) {
+            return [Object.keys(o).every(function (k) { return Object.prototype.hasOwnProperty.call(v, k) && eq(v[k], o[k]); })];
+          }
+          throw new Error('contains');
+        }
+        case 'split': {
+          var sep = av(0);
+          if (typeof v !== 'string' || typeof sep !== 'string') throw new Error('split');
+          return [v.split(sep)];
+        }
+        case 'join': {
+          // jq 1.6：对象按值迭代；元素是数组/对象时报错；标量转字符串
+          if (v === null || v === undefined) throw new Error('join');
+          var arr = Array.isArray(v) ? v : (isObj(v) ? Object.keys(v).map(function (k) { return v[k]; }) : null);
+          if (arr === null) throw new Error('join');
+          var sep = av(0);
+          var parts = arr.map(function (x) {
+            if (Array.isArray(x) || isObj(x)) throw new Error('join');
+            if (x === null || x === undefined) return '';
+            return typeof x === 'string' ? x : String(x);
+          });
+          return [parts.join(sep)];
+        }
         case 'recurse': {
           var acc = [];
           (function walk(x) { acc.push(clone(x)); if (Array.isArray(x)) x.forEach(walk); else if (isObj(x)) Object.keys(x).forEach(function (k) { walk(x[k]); }); })(v);
           return acc;
         }
-        case 'error': throw new Error(String(av(0) || 'error'));
+        case 'error': {
+          // jq: error 无参 → 错误值 = 当前输入；error(x) → 错误值 = x
+          var val = A.length ? ev(A[0], v)[0] : v;
+          var e = new Error(typeof val === 'string' ? val : JSON.stringify(val));
+          e.jqValue = val;
+          throw e;
+        }
         case 'halt': throw new Error('halt');
       }
       throw new Error('fn ' + f);
@@ -330,7 +449,10 @@ var JQRT = (function () {
         var nv = rv[0];
         if (n.op === '|=') out = sp(out, p, nv);
         else if (n.op === '+=') out = sp(out, p, jqadd(old === undefined ? null : old, nv));
-        else if (n.op === '-=') out = sp(out, p, old - nv);
+        else if (n.op === '-=') {
+          if (typeof old !== 'number' || typeof nv !== 'number') throw new Error('sub');
+          out = sp(out, p, old - nv);
+        }
         else if (n.op === '*=') out = sp(out, p, old * nv);
         else if (n.op === '/=') out = sp(out, p, old / nv);
       });
@@ -348,7 +470,15 @@ var JQRT = (function () {
         case 'index': {
           if (v === null || v === undefined) return [null];
           var ix = ev(n.e, v)[0];
-          return [v[ix] === undefined ? null : v[ix]];
+          if (Array.isArray(v)) {
+            if (typeof ix !== 'number') throw new Error('index');
+            return [v[ix] === undefined ? null : v[ix]];
+          }
+          if (isObj(v)) {
+            if (typeof ix !== 'string') throw new Error('index');
+            return [v[ix] === undefined ? null : v[ix]];
+          }
+          throw new Error('index');
         }
         case 'iter': {
           if (Array.isArray(v)) return v.slice();
@@ -363,7 +493,12 @@ var JQRT = (function () {
         }
         case 'comma': return ev(n.l, v).concat(ev(n.r, v));
         case 'alt': { var l = ev(n.l, v).filter(truthy); return l.length ? l : ev(n.r, v); }
-        case 'un': { var x = ev(n.e, v)[0]; return n.op === 'not' ? [!truthy(x)] : [-x]; }
+        case 'un': {
+          var x = ev(n.e, v)[0];
+          if (n.op === 'not') return [!truthy(x)];
+          if (typeof x !== 'number') throw new Error('neg');
+          return [-x];
+        }
         case 'bin': return bin(n, v);
         case 'if': { var c = ev(n.c, v)[0]; return truthy(c) ? ev(n.a, v) : (n.b ? ev(n.b, v) : [v]); }
         case 'arr': return n.e ? [ev(n.e, v)] : [[]];
@@ -381,7 +516,15 @@ var JQRT = (function () {
           return res;
         }
         case 'assign': return asg(n, v);
-        case 'try': try { return ev(n.e, v); } catch (e) { return n.c ? ev(n.c, e) : []; }
+        case 'try':
+          try { return ev(n.e, v); }
+          catch (e) {
+            if (!n.c) return [];
+            // jq：catch 处理器收到的是错误值（非字符串时即原值）
+            var val = (e && e.jqValue !== undefined) ? e.jqValue
+                    : ((e && e.message !== undefined) ? String(e.message) : String(e));
+            return ev(n.c, val);
+          }
         case 'call': return call(n, v);
       }
       throw new Error('node ' + n.t);

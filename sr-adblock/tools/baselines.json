@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "rule": 2905,
+  "urlrewrite": 1020,
+  "script": 627,
+  "mitm": 1340,
+  "maplocal": 728
+ },
+ "bytes": 536804,
+ "date": "2026-12-13",
+ "note": "产物回归基线：低于基线 2% 判 FAIL（疑似丢规则），高于 8% 提示膨胀。发布后用 --write-baseline 更新。"
+}

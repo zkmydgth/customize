@@ -64,6 +64,26 @@ MUTATIONS = [
         "test": ["python3", "tools/check_structure.py", "--module", "dist/_mut.module"],
         "timeout": 120,
     },
+    {
+        "name": "M6 jq 运行时算术不再做类型检查（静默错误）",
+        "file": "tools/jq_runtime.js",
+        "old": "        case '-':\n          if (typeof a !== 'number' || typeof b !== 'number') throw new Error('sub');\n          return [a - b];",
+        "new": "        case '-': return [a - b];  /* mutated: 去掉类型检查 */",
+        "regen": False,
+        "build": False,
+        "test": ["python3", "tools/test_capability.py"],
+        "timeout": 600,
+    },
+    {
+        "name": "M7 jq 运行时 del 不再支持带过滤器的路径",
+        "file": "tools/jq_runtime.js",
+        "old": "            ps = pathEval(A[0], v);",
+        "new": "            ps = []; /* mutated: 不再回退 pathEval */",
+        "regen": False,
+        "build": False,
+        "test": ["python3", "tools/test_capability.py"],
+        "timeout": 600,
+    },
 ]
 
 

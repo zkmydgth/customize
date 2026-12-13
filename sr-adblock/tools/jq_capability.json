@@ -1,0 +1,9179 @@
+{
+ "version": "2026-12-13",
+ "note": "自有能力矩阵：声明本运行时已实现并已验证的 jq 语法族。差分测试 = 上游语料（test_equiv.py）∪ 本矩阵（test_capability.py）。新增语法族请先在此登记并用真 jq 生成期望值，再实现——避免上游第一次用到时现场救火。",
+ "supported": [
+  {
+   "expr": ".a",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"x\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"b\":{\"c\":3}}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a.b",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"b\""
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"b\""
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"c\":3}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a?",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"x\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"b\":{\"c\":3}}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": []
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": []
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": []
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": []
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "out": []
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".[0]",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with number"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with number"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with number"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".[\"k\"]",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"k\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"k\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"k\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"k\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"k\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".[]",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "1",
+       "2"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"x\"",
+       "[1,2,3]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"b\":{\"c\":3}}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "{\"a\":1}",
+       "{\"a\":2}"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": []
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over string (\"str\")"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over number (42)"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over boolean (true)"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "[{\"category\":\"group\",\"x\":1},{\"a\":1}]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "[{\"priority\":1}]",
+       "[{\"type\":\"ad\"},{\"type\":\"ok\"}]"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "..",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":2}",
+       "1",
+       "2"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"a\":\"x\",\"b\":[1,2,3]}",
+       "\"x\"",
+       "[1,2,3]",
+       "1",
+       "2",
+       "3"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{\"a\":null}",
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"a\":{\"b\":{\"c\":3}}}",
+       "{\"b\":{\"c\":3}}",
+       "{\"c\":3}",
+       "3"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "[{\"a\":1},{\"a\":2}]",
+       "{\"a\":1}",
+       "1",
+       "{\"a\":2}",
+       "2"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "\"str\""
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "42"
+      ]
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"category\":\"group\",\"x\":1},{\"a\":1}]}",
+       "[{\"category\":\"group\",\"x\":1},{\"a\":1}]",
+       "{\"category\":\"group\",\"x\":1}",
+       "\"group\"",
+       "1",
+       "{\"a\":1}",
+       "1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"card_items\":[{\"priority\":1}],\"data\":[{\"type\":\"ad\"},{\"type\":\"ok\"}]}",
+       "[{\"priority\":1}]",
+       "{\"priority\":1}",
+       "1",
+       "[{\"type\":\"ad\"},{\"type\":\"ok\"}]",
+       "{\"type\":\"ad\"}",
+       "\"ad\"",
+       "{\"type\":\"ok\"}",
+       "\"ok\""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a == 1",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a != 1",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a < 2",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a >= 2",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a and .b",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a or .b",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "not",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a + .b",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "3"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"x\") and array ([1,2,3]) cannot be added"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"b\":{\"c\":3}}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"b\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"b\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"b\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"b\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"b\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a - .b",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "-1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"x\") and array ([1,2,3]) cannot be subtracted"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and null (null) cannot be subtracted"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"b\":{\"c\":3}}) and null (null) cannot be subtr"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"b\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"b\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"b\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"b\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and null (null) cannot be subtracted"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"b\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and null (null) cannot be subtracted"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and null (null) cannot be subtracted"
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a * 2",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "2"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"xx\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be multiplied"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"b\":{\"c\":3}}) and number (2) cannot be multip"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be multiplied"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be multiplied"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be multiplied"
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a / 2",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "0.5"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"x\") and number (2) cannot be divided"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be divided"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"b\":{\"c\":3}}) and number (2) cannot be divide"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be divided"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be divided"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be divided"
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a % 2",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"x\") and number (2) cannot be divided (remaind"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be divided (remainde"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"b\":{\"c\":3}}) and number (2) cannot be divide"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be divided (remainde"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be divided (remainde"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (2) cannot be divided (remainde"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "-.a",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "-1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"x\") cannot be negated"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) cannot be negated"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"b\":{\"c\":3}}) cannot be negated"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) cannot be negated"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) cannot be negated"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) cannot be negated"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "{x: .a}",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"x\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"x\":\"x\"}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{\"x\":null}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"x\":{\"b\":{\"c\":3}}}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "{\"x\":null}"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"x\":null}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"x\":null}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "[.a, .b]",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "[1,2]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "[\"x\",[1,2,3]]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "[null,null]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "[{\"b\":{\"c\":3}},null]"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "[null,null]"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "[null,null]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "[null,null]"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "if .a then 1 else 2 end",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "2"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "1"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "2"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "2"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "2"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "try (.a | error) catch .",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "1"
+      ]
+     },
+     "loose": true
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"x\""
+      ]
+     },
+     "loose": true
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     },
+     "loose": true
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"b\":{\"c\":3}}"
+      ]
+     },
+     "loose": true
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "\"Cannot index array with string \\\"a\\\"\""
+      ]
+     },
+     "loose": true
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "\"Cannot index array with string \\\"a\\\"\""
+      ]
+     },
+     "loose": true
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "\"Cannot index string with string \\\"a\\\"\""
+      ]
+     },
+     "loose": true
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "\"Cannot index number with string \\\"a\\\"\""
+      ]
+     },
+     "loose": true
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     },
+     "loose": true
+    },
+    {
+     "in": true,
+     "exp": {
+      "out": [
+       "\"Cannot index boolean with string \\\"a\\\"\""
+      ]
+     },
+     "loose": true
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     },
+     "loose": true
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     },
+     "loose": true
+    }
+   ]
+  },
+  {
+   "expr": "length",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "2"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "2"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "1"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "2"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "0"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "3"
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "42"
+      ]
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "0"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): boolean (true) has no length"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "2"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "keys",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "[\"a\",\"b\"]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "[\"a\",\"b\"]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "[\"a\"]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "[\"a\"]"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "[0,1]"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"str\") has no keys"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): number (42) has no keys"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) has no keys"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): boolean (true) has no keys"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "[\"items\"]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "[\"card_items\",\"data\"]"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "type",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "\"object\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"object\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "\"object\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "\"object\""
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "\"array\""
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "\"array\""
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "\"string\""
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "\"number\""
+      ]
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "\"null\""
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "out": [
+       "\"boolean\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"object\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"object\""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "tostring",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"a\\\":1,\\\"b\\\":2}\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"a\\\":\\\"x\\\",\\\"b\\\":[1,2,3]}\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"a\\\":null}\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"a\\\":{\\\"b\\\":{\\\"c\\\":3}}}\""
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "\"[{\\\"a\\\":1},{\\\"a\\\":2}]\""
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "\"[]\""
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "\"str\""
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "\"42\""
+      ]
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "\"null\""
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "out": [
+       "\"true\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"items\\\":[{\\\"category\\\":\\\"group\\\",\\\"x\\\":1},{\\\"a\\\":1}]}\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"card_items\\\":[{\\\"priority\\\":1}],\\\"data\\\":[{\\\"type\\\":\\\"ad\\\"},{\\\"type\\\":\\\"ok\\\"}]}\""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "tonumber",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":1,\"b\":2}) cannot be parsed as a number"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":\"x\",\"b...) cannot be parsed as a number"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":null}) cannot be parsed as a number"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":{\"b\":{...) cannot be parsed as a number"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): array ([{\"a\":1},{\"...) cannot be parsed as a number"
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): array ([]) cannot be parsed as a number"
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Invalid numeric literal at EOF at line 1, column 3 (wh"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "42"
+      ]
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) cannot be parsed as a number"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): boolean (true) cannot be parsed as a number"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"items\":[{...) cannot be parsed as a number"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"card_item...) cannot be parsed as a number"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "tojson",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"a\\\":1,\\\"b\\\":2}\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"a\\\":\\\"x\\\",\\\"b\\\":[1,2,3]}\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"a\\\":null}\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"a\\\":{\\\"b\\\":{\\\"c\\\":3}}}\""
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "\"[{\\\"a\\\":1},{\\\"a\\\":2}]\""
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "\"[]\""
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "\"\\\"str\\\"\""
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "\"42\""
+      ]
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "\"null\""
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "out": [
+       "\"true\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"items\\\":[{\\\"category\\\":\\\"group\\\",\\\"x\\\":1},{\\\"a\\\":1}]}\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"{\\\"card_items\\\":[{\\\"priority\\\":1}],\\\"data\\\":[{\\\"type\\\":\\\"ad\\\"},{\\\"type\\\":\\\"ok\\\"}]}\""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "add",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "3"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"x\") and array ([1,2,3]) cannot be added"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"b\":{\"c\":3}}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "{\"a\":2}"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over string (\"str\")"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over number (42)"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over boolean (true)"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "[{\"category\":\"group\",\"x\":1},{\"a\":1}]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "[{\"priority\":1},{\"type\":\"ad\"},{\"type\":\"ok\"}]"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "sort",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":1,\"b\":2}) cannot be sorted, as it is not "
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":\"x\",\"b...) cannot be sorted, as it is not"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":null}) cannot be sorted, as it is not an "
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":{\"b\":{...) cannot be sorted, as it is not"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "[{\"a\":1},{\"a\":2}]"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"str\") cannot be sorted, as it is not an array"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): number (42) cannot be sorted, as it is not an array"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) cannot be sorted, as it is not an array"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): boolean (true) cannot be sorted, as it is not an array"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"items\":[{...) cannot be sorted, as it is not"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"card_item...) cannot be sorted, as it is not"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "unique",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":1,\"b\":2}) and array ([[1],[2]]) cannot be"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":\"x\",\"b...) and array ([[\"x\"],[[1,...) can"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":null}) and array ([[null]]) cannot be sor"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":{\"b\":{...) and array ([[{\"b\":{\"c\"...) can"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "[{\"a\":1},{\"a\":2}]"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over string (\"str\")"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over number (42)"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over boolean (true)"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"items\":[{...) and array ([[[{\"catego...) can"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"card_item...) and array ([[[{\"priori...) can"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "reverse",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "[{\"a\":2},{\"a\":1}]"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with number"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with number"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): boolean (true) has no length"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "min",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":1,\"b\":2}) and object ({\"a\":1,\"b\":2}) cann"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":\"x\",\"b...) and object ({\"a\":\"x\",\"b...) ca"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":null}) and object ({\"a\":null}) cannot be "
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":{\"b\":{...) and object ({\"a\":{\"b\":{...) ca"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"str\") and string (\"str\") cannot be iterated o"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): number (42) and number (42) cannot be iterated over"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and null (null) cannot be iterated over"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): boolean (true) and boolean (true) cannot be iterated o"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"items\":[{...) and object ({\"items\":[{...) ca"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"card_item...) and object ({\"card_item...) ca"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "max",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":1,\"b\":2}) and object ({\"a\":1,\"b\":2}) cann"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":\"x\",\"b...) and object ({\"a\":\"x\",\"b...) ca"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":null}) and object ({\"a\":null}) cannot be "
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":{\"b\":{...) and object ({\"a\":{\"b\":{...) ca"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "{\"a\":2}"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"str\") and string (\"str\") cannot be iterated o"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): number (42) and number (42) cannot be iterated over"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and null (null) cannot be iterated over"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): boolean (true) and boolean (true) cannot be iterated o"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"items\":[{...) and object ({\"items\":[{...) ca"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"card_item...) and object ({\"card_item...) ca"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "first",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with number"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with number"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with number"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "last",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "{\"a\":2}"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with number"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with number"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with number"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index object with number"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "join(\",\")",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "\"1,2\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"x,\") and array ([1,2,3]) cannot be added"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "\"\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"\") and object ({\"b\":{\"c\":3}}) cannot be added"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"\") and object ({\"a\":1}) cannot be added"
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "\"\""
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over string (\"str\")"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over number (42)"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over boolean (true)"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"\") and array ([{\"category...) cannot be added"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"\") and array ([{\"priority...) cannot be added"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "split(\",\")",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): split input and separator must be strings"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): split input and separator must be strings"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): split input and separator must be strings"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): split input and separator must be strings"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): split input and separator must be strings"
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): split input and separator must be strings"
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "[\"str\"]"
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): split input and separator must be strings"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): split input and separator must be strings"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): split input and separator must be strings"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): split input and separator must be strings"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): split input and separator must be strings"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "startswith(\"a\")",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): startswith() requires string inputs"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): startswith() requires string inputs"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): startswith() requires string inputs"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): startswith() requires string inputs"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): startswith() requires string inputs"
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): startswith() requires string inputs"
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): startswith() requires string inputs"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): startswith() requires string inputs"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): startswith() requires string inputs"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): startswith() requires string inputs"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): startswith() requires string inputs"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "endswith(\"a\")",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): endswith() requires string inputs"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): endswith() requires string inputs"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): endswith() requires string inputs"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): endswith() requires string inputs"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): endswith() requires string inputs"
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): endswith() requires string inputs"
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): endswith() requires string inputs"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): endswith() requires string inputs"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): endswith() requires string inputs"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): endswith() requires string inputs"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): endswith() requires string inputs"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "contains(\"a\")",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":1,\"b\":2}) and string (\"a\") cannot have th"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":\"x\",\"b...) and string (\"a\") cannot have t"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":null}) and string (\"a\") cannot have their"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":{\"b\":{...) and string (\"a\") cannot have t"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): array ([{\"a\":1},{\"...) and string (\"a\") cannot have th"
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): array ([]) and string (\"a\") cannot have their containm"
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): number (42) and string (\"a\") cannot have their contain"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and string (\"a\") cannot have their contain"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): boolean (true) and string (\"a\") cannot have their cont"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"items\":[{...) and string (\"a\") cannot have t"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"card_item...) and string (\"a\") cannot have t"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "test(\"^a\")",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":1,\"b\":2}) cannot be matched, as it is not"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":\"x\",\"b...) cannot be matched, as it is no"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":null}) cannot be matched, as it is not a "
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"a\":{\"b\":{...) cannot be matched, as it is no"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): array ([{\"a\":1},{\"...) cannot be matched, as it is not"
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): array ([]) cannot be matched, as it is not a string"
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): number (42) cannot be matched, as it is not a string"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) cannot be matched, as it is not a string"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): boolean (true) cannot be matched, as it is not a strin"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"items\":[{...) cannot be matched, as it is no"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"card_item...) cannot be matched, as it is no"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "has(\"a\")",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot check whether array has a string key"
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot check whether array has a string key"
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot check whether string has a string key"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot check whether number has a string key"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot check whether boolean has a string key"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "getpath([\"a\"])",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "\"x\""
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"b\":{\"c\":3}}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "setpath([\"x\"]; 1)",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":2,\"x\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"a\":\"x\",\"b\":[1,2,3],\"x\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{\"a\":null,\"x\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"a\":{\"b\":{\"c\":3}},\"x\":1}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"x\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"x\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"x\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"x\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "{\"x\":1}"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"x\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"category\":\"group\",\"x\":1},{\"a\":1}],\"x\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"card_items\":[{\"priority\":1}],\"data\":[{\"type\":\"ad\"},{\"type\":\"ok\"}],\"x\":1}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "delpaths([[\"a\"]])",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"b\":2}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"b\":[1,2,3]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot delete string element of array"
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot delete string element of array"
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot delete fields from string"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot delete fields from number"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot delete fields from boolean"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"category\":\"group\",\"x\":1},{\"a\":1}]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"card_items\":[{\"priority\":1}],\"data\":[{\"type\":\"ad\"},{\"type\":\"ok\"}]}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "del(.a)",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"b\":2}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"b\":[1,2,3]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"category\":\"group\",\"x\":1},{\"a\":1}]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"card_items\":[{\"priority\":1}],\"data\":[{\"type\":\"ad\"},{\"type\":\"ok\"}]}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "map(.x)",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"x\""
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"x\""
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "[null]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "[null]"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "[null,null]"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over string (\"str\")"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over number (42)"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over boolean (true)"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"x\""
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"x\""
+     }
+    }
+   ]
+  },
+  {
+   "expr": "select(.a == 1)",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":2}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": []
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": []
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": []
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": []
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": []
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": []
+     }
+    }
+   ]
+  },
+  {
+   "expr": "with_entries(.value = 1)",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot use number (0) as object key"
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "{}"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"str\") has no keys"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): number (42) has no keys"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) has no keys"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): boolean (true) has no keys"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"card_items\":1,\"data\":1}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "recurse",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":2}",
+       "1",
+       "2"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"a\":\"x\",\"b\":[1,2,3]}",
+       "\"x\"",
+       "[1,2,3]",
+       "1",
+       "2",
+       "3"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{\"a\":null}",
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"a\":{\"b\":{\"c\":3}}}",
+       "{\"b\":{\"c\":3}}",
+       "{\"c\":3}",
+       "3"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "[{\"a\":1},{\"a\":2}]",
+       "{\"a\":1}",
+       "1",
+       "{\"a\":2}",
+       "2"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "\"str\""
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "42"
+      ]
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"category\":\"group\",\"x\":1},{\"a\":1}]}",
+       "[{\"category\":\"group\",\"x\":1},{\"a\":1}]",
+       "{\"category\":\"group\",\"x\":1}",
+       "\"group\"",
+       "1",
+       "{\"a\":1}",
+       "1"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"card_items\":[{\"priority\":1}],\"data\":[{\"type\":\"ad\"},{\"type\":\"ok\"}]}",
+       "[{\"priority\":1}]",
+       "{\"priority\":1}",
+       "1",
+       "[{\"type\":\"ad\"},{\"type\":\"ok\"}]",
+       "{\"type\":\"ad\"}",
+       "\"ad\"",
+       "{\"type\":\"ok\"}",
+       "\"ok\""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a |= 1",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":2}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":[1,2,3]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"category\":\"group\",\"x\":1},{\"a\":1}],\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"card_items\":[{\"priority\":1}],\"data\":[{\"type\":\"ad\"},{\"type\":\"ok\"}],\"a\":1}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a += 1",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"a\":2,\"b\":2}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"x\") and number (1) cannot be added"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"b\":{\"c\":3}}) and number (1) cannot be added"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"category\":\"group\",\"x\":1},{\"a\":1}],\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"card_items\":[{\"priority\":1}],\"data\":[{\"type\":\"ad\"},{\"type\":\"ok\"}],\"a\":1}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a -= 1",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"a\":0,\"b\":2}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): string (\"x\") and number (1) cannot be subtracted"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (1) cannot be subtracted"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): object ({\"b\":{\"c\":3}}) and number (1) cannot be subtra"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (1) cannot be subtracted"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (1) cannot be subtracted"
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): null (null) and number (1) cannot be subtracted"
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".a = 1",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":2}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":[1,2,3]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"a\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"a\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"a\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "{\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"a\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"category\":\"group\",\"x\":1},{\"a\":1}],\"a\":1}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"card_items\":[{\"priority\":1}],\"data\":[{\"type\":\"ad\"},{\"type\":\"ok\"}],\"a\":1}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "null",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "true",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "true"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "false",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".key | IN(\"show\", \"event_list\")",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"key\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"key\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"key\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"key\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"key\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "false"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "del(.items[] | select(.category == \"group\"))",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"items\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"items\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"items\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"items\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"items\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"a\":1}]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "del(.items[] | select(.category != \"group\"))",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"items\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"items\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"items\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"items\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"items\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"category\":\"group\",\"x\":1}]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    }
+   ]
+  },
+  {
+   "expr": "if (getpath([\"card_items\",0]) | has(\"priority\")) then (setpath([\"card_items\",0,\"priority\"]; false)) else . end",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":2}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"a\":\"x\",\"b\":[1,2,3]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{\"a\":null}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"a\":{\"b\":{\"c\":3}}}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"card_items\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"card_items\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"card_items\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"card_items\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"card_items\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"category\":\"group\",\"x\":1},{\"a\":1}]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"card_items\":[{\"priority\":false}],\"data\":[{\"type\":\"ad\"},{\"type\":\"ok\"}]}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "expr": "map(select(.type == \"ad\"))",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"type\""
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"type\""
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "out": [
+       "[]"
+      ]
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over string (\"str\")"
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over number (42)"
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over null (null)"
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot iterate over boolean (true)"
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"type\""
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"type\""
+     }
+    }
+   ]
+  },
+  {
+   "expr": ".data[]? = \"x\"",
+   "cases": [
+    {
+     "in": {
+      "a": 1,
+      "b": 2
+     },
+     "exp": {
+      "out": [
+       "{\"a\":1,\"b\":2}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": "x",
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"a\":\"x\",\"b\":[1,2,3]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": null
+     },
+     "exp": {
+      "out": [
+       "{\"a\":null}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "exp": {
+      "out": [
+       "{\"a\":{\"b\":{\"c\":3}}}"
+      ]
+     }
+    },
+    {
+     "in": [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"data\""
+     }
+    },
+    {
+     "in": [],
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index array with string \"data\""
+     }
+    },
+    {
+     "in": "str",
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index string with string \"data\""
+     }
+    },
+    {
+     "in": 42,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index number with string \"data\""
+     }
+    },
+    {
+     "in": null,
+     "exp": {
+      "out": [
+       "null"
+      ]
+     }
+    },
+    {
+     "in": true,
+     "exp": {
+      "err": "jq: error (at <stdin>:0): Cannot index boolean with string \"data\""
+     }
+    },
+    {
+     "in": {
+      "items": [
+       {
+        "category": "group",
+        "x": 1
+       },
+       {
+        "a": 1
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"items\":[{\"category\":\"group\",\"x\":1},{\"a\":1}]}"
+      ]
+     }
+    },
+    {
+     "in": {
+      "card_items": [
+       {
+        "priority": 1
+       }
+      ],
+      "data": [
+       {
+        "type": "ad"
+       },
+       {
+        "type": "ok"
+       }
+      ]
+     },
+     "exp": {
+      "out": [
+       "{\"card_items\":[{\"priority\":1}],\"data\":[\"x\",\"x\"]}"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "known_gaps": [
+  "to_entries",
+  "from_entries",
+  "paths",
+  "leaf_paths",
+  "any",
+  "all",
+  "flatten",
+  "range(3)",
+  "floor",
+  "sqrt",
+  "ascii_downcase",
+  "ascii_upcase",
+  "splits(\",\")",
+  "ltrimstr(\"a\")",
+  "rtrimstr(\"a\")",
+  "tostream",
+  "walk(.)",
+  "limit(2; .[])",
+  "indices(\",\")",
+  "index(\",\")",
+  "group_by(.a)",
+  "sort_by(.a)",
+  "unique_by(.a)",
+  "min_by(.a)",
+  "max_by(.a)",
+  "env",
+  "input_line_number"
+ ]
+}
