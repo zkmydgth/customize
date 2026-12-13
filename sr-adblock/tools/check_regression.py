@@ -63,8 +63,10 @@ def main():  # noqa: C901
     ap.add_argument("--baseline", default=os.path.join(HERE, "baselines.json"))
     ap.add_argument("--write-baseline", action="store_true",
                     help="用当前产物更新基线（发布时用）")
+    ap.add_argument("--date", default="", help="基线日期（写入时记录）")
     args = ap.parse_args()
 
+    base_date = args.date or ""
     if not os.path.exists(args.module):
         print("REGRESSION SKIP: %s 不存在" % args.module)
         return 0
@@ -73,17 +75,18 @@ def main():  # noqa: C901
     for key, name, _lo, _hi in METRICS:
         now[key] = len(secs.get(name.lower(), []))
 
+    mod_key = os.path.basename(args.module)
     if args.write_baseline:
-        base = {}
+        base = {"modules": {}, "date": base_date}
         if os.path.exists(args.baseline):
             with open(args.baseline, encoding="utf-8") as f:
                 base = json.load(f)
-        base["counts"] = now
-        base["bytes"] = os.path.getsize(args.module)
-        base["date"] = base.get("date", "")
+        base.setdefault("modules", {})
+        base["modules"][mod_key] = {"counts": now, "bytes": os.path.getsize(args.module)}
+        base["date"] = base_date
         with open(args.baseline, "w", encoding="utf-8") as f:
             json.dump(base, f, ensure_ascii=False, indent=1)
-        print("BASELINE 已更新: %s" % json.dumps(now, ensure_ascii=False))
+        print("BASELINE 已更新 [%s]: %s" % (mod_key, json.dumps(now, ensure_ascii=False)))
         return 0
 
     if not os.path.exists(args.baseline):
@@ -91,7 +94,11 @@ def main():  # noqa: C901
         return 0
     with open(args.baseline, encoding="utf-8") as f:
         base = json.load(f)
-    was = base.get("counts", {})
+    modules = base.get("modules", {})
+    if mod_key not in modules:
+        print("REGRESSION SKIP: 基线里没有 %s 的记录（用 --write-baseline 补）" % mod_key)
+        return 0
+    was = modules[mod_key].get("counts", {})
 
     fails, warns = [], []
     for key, name, lo, hi in METRICS:

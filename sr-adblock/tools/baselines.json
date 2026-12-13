@@ -1,12 +1,46 @@
 {
- "counts": {
-  "rule": 2905,
-  "urlrewrite": 1020,
-  "script": 627,
-  "mitm": 1340,
-  "maplocal": 728
+ "modules": {
+  "blockAds.sr.module": {
+   "counts": {
+    "rule": 2905,
+    "urlrewrite": 1013,
+    "script": 400,
+    "mitm": 1169,
+    "maplocal": 728
+   },
+   "bytes": 486250
+  },
+  "blockAds.full.srmodule": {
+   "counts": {
+    "rule": 10730,
+    "urlrewrite": 1013,
+    "script": 400,
+    "mitm": 1169,
+    "maplocal": 728
+   },
+   "bytes": 793247
+  },
+  "unlock.srmodule": {
+   "counts": {
+    "rule": 0,
+    "urlrewrite": 8,
+    "script": 228,
+    "mitm": 190,
+    "maplocal": 0
+   },
+   "bytes": 51898
+  },
+  "all-in-one.srmodule": {
+   "counts": {
+    "rule": 2905,
+    "urlrewrite": 1020,
+    "script": 627,
+    "mitm": 1340,
+    "maplocal": 728
+   },
+   "bytes": 536804
+  }
  },
- "bytes": 536804,
  "date": "2026-12-13",
- "note": "产物回归基线：低于基线 2% 判 FAIL（疑似丢规则），高于 8% 提示膨胀。发布后用 --write-baseline 更新。"
+ "note": "产物回归基线（按模块）：低于基线 2% 判 FAIL（疑似丢规则），高于 8% 提示膨胀。发布后用 --write-baseline --date 更新。"
 }
