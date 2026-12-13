@@ -6,7 +6,6 @@
 退出码 1 = 结构不合格。
 """
 import argparse
-import json
 import os
 import re
 import sys
@@ -31,19 +30,27 @@ def load(path):
 
 
 def check_body_rewrite_count(body_rules):
-    """Body Rewrite 条数断言：与本次构建一致（不写死，上游会增删）"""
-    expect = None
-    rep = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                       "build", "assemble.json")
-    if os.path.exists(rep):
+    """Body Rewrite 条数断言：与本次构建产出的规则数一致（不写死，上游会增删）
+
+    基准取 build/body-rewrite.rules（两条流水线都会重新生成它）：
+    - 同步流水线用它装配模块
+    - 测试流水线也用它装配到 /tmp
+    不能用 build/assemble.json：测试流水线把报告写到 /tmp/assemble.json，
+    仓库里的 build/assemble.json 是旧值（96），会把新产物（98）误判为不一致。
+    """
+    rules_path = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "build", "body-rewrite.rules")
+    if os.path.exists(rules_path):
         try:
-            with open(rep, encoding="utf-8") as f:
-                expect = json.load(f).get("script_rules")
+            with open(rules_path, encoding="utf-8") as f:
+                expect = len([l for l in f
+                              if l.strip() and not l.strip().startswith("#")])
+            if expect:
+                return (len(body_rules) == expect,
+                        "Body Rewrite 脚本数 %d != 规则源 %d" % (len(body_rules), expect))
         except Exception:
-            expect = None
-    if expect is not None:
-        return (len(body_rules) == expect,
-                "Body Rewrite 脚本数 %d != 本次构建的 %d" % (len(body_rules), expect))
+            pass
     return (len(body_rules) >= 90, "Body Rewrite 脚本数异常: %d" % len(body_rules))
 
 
