@@ -83,6 +83,14 @@ jobs:
             --script-url https://example.invalid/body-rewrite.js \
             --report /tmp/assemble.json
 
+      - name: Test upstream syntax drift (新语法必须落在能力矩阵内)
+        working-directory: sr-adblock
+        run: python3 tools/check_upstream_drift.py --body /tmp/bodyrewrite.json
+
+      - name: Test jq capability matrix (自有语料，不依赖上游)
+        working-directory: sr-adblock
+        run: python3 tools/test_capability.py
+
       - name: Test jq differential (jq CLI vs JS runtime)
         working-directory: sr-adblock
         run: python3 tools/test_equiv.py --inputs 6
@@ -100,7 +108,12 @@ jobs:
           UPZ=$(grep -c 'fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js' /tmp/blockAds.sr.module || true)
           [ "$UPZ" -eq 0 ] || { echo "::error::知乎脚本仍指向上游 $UPZ 条，重定向失效"; exit 1; }
           LOCZ=$(grep -c 'sr-adblock/scripts/zhihu.js' /tmp/blockAds.sr.module || true)
-          [ "$LOCZ" -ge 10 ] || { echo "::error::知乎脚本重定向条数异常（$LOCZ 条）"; exit 1; }
+          # 基准取上游的知乎脚本条数（不写死：上游增删脚本时余量只剩 2 条就会误报）
+          UPZSRC=0
+          for UP in ../.cache/upstream.module .cache/upstream.module /tmp/upstream.module; do
+            if [ -f "$UP" ]; then UPZSRC=$(grep -c 'script-path=.*zhihu\.js' "$UP" || true); break; fi
+          done
+          [ "$LOCZ" -ge "$UPZSRC" ] || { echo "::error::知乎脚本重定向条数异常（$LOCZ 条 < 上游 $UPZSRC 条）"; exit 1; }
           echo "知乎脚本重定向：$LOCZ 条"
 
       - name: Test mutation (0 escaped / 0 skipped)

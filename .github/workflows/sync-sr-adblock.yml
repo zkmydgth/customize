@@ -156,6 +156,11 @@ jobs:
         run: |
           set -euo pipefail
           F=dist/blockAds.sr.module
+          # ① 上游语法体检：上游表达式必须全部可解析（否则会被静默丢弃）+ 必须落在能力矩阵内
+          python3 tools/check_upstream_drift.py --body /tmp/bodyrewrite.json
+          # ② 能力矩阵自测（自有语料，不依赖上游）
+          python3 tools/test_capability.py
+          # ③ 上游语料差分
           python3 tools/test_equiv.py --inputs 6
           node tools/test_script.js
           python3 tools/check_structure.py --module "$F"
@@ -169,7 +174,12 @@ jobs:
           UPZ=$(grep -c 'fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js' "$F" || true)
           [ "$UPZ" -eq 0 ] || { echo "::error::知乎脚本仍指向上游 $UPZ 条，重定向失效"; exit 1; }
           LOCZ=$(grep -c 'sr-adblock/scripts/zhihu.js' "$F" || true)
-          [ "$LOCZ" -ge 10 ] || { echo "::error::知乎脚本重定向条数异常（$LOCZ 条，预期 ≥10）"; exit 1; }
+          # 基准取上游的知乎脚本条数（不写死：上游增删脚本时余量只剩 2 条就会误报）
+          UPZSRC=0
+          for UP in ../.cache/upstream.module .cache/upstream.module /tmp/upstream.module; do
+            if [ -f "$UP" ]; then UPZSRC=$(grep -c 'script-path=.*zhihu\.js' "$UP" || true); break; fi
+          done
+          [ "$LOCZ" -ge "$UPZSRC" ] || { echo "::error::知乎脚本重定向条数异常（$LOCZ 条 < 上游 $UPZSRC 条）"; exit 1; }
           echo "知乎脚本：本地指向 $LOCZ 条 / 上游残留 $UPZ 条"
           UN=$(python3 -c "import json;d=json.load(open('build/report.json'));print(len(d.get('unhandled',[])))")
           TOT=$(python3 -c "import json;d=json.load(open('build/report.json'));print(d.get('jq',0)+d.get('replace',0)+len(d.get('unhandled',[])))")
@@ -189,6 +199,8 @@ jobs:
             echo "::error::拦截规则占比骤降至 ${RATIO}%（阈值 90%），疑似上游把 REJECT 改成了 DIRECT"
             exit 1
           fi
+          # 产物回归：掉了要报错（疑似丢规则），涨了提示（体积膨胀）
+          python3 tools/check_regression.py --module "$F"
           [ "$R" -gt 2000 ] || { echo "::error::规则数异常 $R"; exit 1; }
           [ "$S" -gt 300 ]  || { echo "::error::脚本数异常 $S"; exit 1; }
           grep -q '^\[MITM\]' "$F" || { echo "::error::缺 MITM"; exit 1; }
