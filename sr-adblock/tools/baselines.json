@@ -2,23 +2,23 @@
  "modules": {
   "blockAds.sr.module": {
    "counts": {
-    "rule": 2905,
+    "rule": 2904,
     "urlrewrite": 1013,
     "script": 400,
     "mitm": 1169,
     "maplocal": 728
    },
-   "bytes": 486250
+   "bytes": 486221
   },
   "blockAds.full.srmodule": {
    "counts": {
-    "rule": 10730,
+    "rule": 10729,
     "urlrewrite": 1013,
     "script": 400,
     "mitm": 1169,
     "maplocal": 728
    },
-   "bytes": 793247
+   "bytes": 793218
   },
   "unlock.srmodule": {
    "counts": {
@@ -32,13 +32,13 @@
   },
   "all-in-one.srmodule": {
    "counts": {
-    "rule": 2905,
+    "rule": 2904,
     "urlrewrite": 1020,
     "script": 627,
     "mitm": 1340,
     "maplocal": 728
    },
-   "bytes": 536804
+   "bytes": 536775
   }
  },
  "date": "2026-12-13",

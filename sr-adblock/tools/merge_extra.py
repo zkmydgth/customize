@@ -47,6 +47,9 @@ MERGE_DENY = {
 }
 
 
+IPV4_RE = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
+
+
 def parse_source(path):
     """解析 QX/Clash 风格规则文件 -> [(TYPE, value)]"""
     out = []
@@ -70,7 +73,13 @@ def parse_source(path):
                 action = parts[2] if len(parts) > 2 else "reject"
             if "reject" not in action.lower():
                 continue
-            out.append((t, parts[1]))
+            # `host, <IP>, reject` 会被转成 DOMAIN,<IP> —— 永远不匹配（DOMAIN 只认主机名），
+            # 是上游 QX 规则集里的无效行。转成 IP-CIDR 才有意义，但 IP-CIDR 由上游另一条
+            # 规则提供，这里直接丢弃这种噪声（2026-12-13 审计发现）。
+            val = parts[1]
+            if t in ("DOMAIN", "DOMAIN-SUFFIX") and IPV4_RE.match(val):
+                continue
+            out.append((t, val))
     return out
 
 
