@@ -1,7 +1,7 @@
 {
-  "rule": 2872,
-  "url_rewrite": 1018,
-  "script": 607,
-  "mitm": 1331,
-  "bytes": 527022
+  "rule": 2904,
+  "url_rewrite": 1020,
+  "script": 627,
+  "mitm": 1340,
+  "bytes": 536566
 }

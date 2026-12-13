@@ -4,14 +4,14 @@
   "script": 63,
   "script_skipped_same_pattern": 5,
   "map_local": 0,
-  "mitm_added": 120,
-  "mitm_total": 1160,
-  "bytes": 476534,
+  "mitm_added": 115,
+  "mitm_total": 1169,
+  "bytes": 486078,
   "counts": {
-    "Rule": 2872,
-    "URL Rewrite": 1011,
-    "Map Local": 714,
-    "Script": 380,
+    "Rule": 2904,
+    "URL Rewrite": 1013,
+    "Map Local": 728,
+    "Script": 400,
     "MITM": 1
   }
 }

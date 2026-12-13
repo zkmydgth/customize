@@ -1,9 +1,9 @@
 {
- "jq": 72,
+ "jq": 74,
  "replace": 24,
  "failed": 0,
  "scheme_fixed": 2,
- "script_bytes": 61798,
- "rule_count": 96,
+ "script_bytes": 64624,
+ "rule_count": 98,
  "unhandled": []
 }

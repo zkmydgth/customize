@@ -12,8 +12,8 @@
 # ============================================================
 #  Shadowrocket 适配版 · 自动生成，请勿手工修改
 #  上游日期: 2026-12-12 23:23:37
-#  生成时间: 2026-12-13 10:00:24 UTC
-#  保留统计: Rule 10730 / URL Rewrite 1013 / Map Local 728 / Script 400 / MITM 1169 hosts
+#  生成时间: 2026-12-13 10:14:08 UTC
+#  保留统计: Rule 10729 / URL Rewrite 1013 / Map Local 728 / Script 400 / MITM 1169 hosts
 #  已剔除 [General] 1 条（SR 不支持）
 #  已剔除 [Header Rewrite] 1 条（SR 不支持）
 #  已剔除 [Body Rewrite] 98 条（SR 不支持）
@@ -7919,7 +7919,6 @@ DOMAIN-SUFFIX,su.bdstatic.com,REJECT
 DOMAIN-SUFFIX,zz.bdstatic.com,REJECT
 DOMAIN-SUFFIX,beacon.qq.com,REJECT
 DOMAIN,ads-img-al.xhscdn.com,REJECT
-DOMAIN,118.89.204.198,REJECT
 DOMAIN-SUFFIX,ad-sign.byteimg.com,REJECT
 DOMAIN-SUFFIX,tos.pstatp.com,REJECT
 DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT
