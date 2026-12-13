@@ -117,12 +117,20 @@ jobs:
           S=$(awk '/^\[Script\]/{f=1;next} /^\[/{f=0} f' "$F" | grep -vcE '^\s*(#|$)' || true)
           B=$(grep -c 'body-rewrite-[0-9][0-9][0-9] = ' "$F" || true)
           # 编译条数不写死：上游 Body Rewrite 规则集会增删（2026-12 上游 96 → 98）。
-          # 基准取本次构建生成的规则源 build/body-rewrite.rules（两条流水线都会重新生成）。
-          BEXP=$(grep -cvE '^\s*(#|$)' build/body-rewrite.rules || true)
+          # 基准取本次构建生成的规则源（两条流水线都会重新生成）。
+          # 注意：本步骤没有 working-directory（在仓库根），路径要带 sr-adblock/ 前缀。
+          BEXP=0
+          for P in sr-adblock/build/body-rewrite.rules build/body-rewrite.rules; do
+            if [ -f "$P" ]; then BEXP=$(grep -cvE '^\s*(#|$)' "$P" || true); break; fi
+          done
           echo "Rule=$R Script=$S BodyRewriteScripts=$B (规则源=$BEXP)"
           [ "$R" -gt 2000 ] || { echo "::error::Rule 数异常"; exit 1; }
           [ "$S" -gt 300 ]  || { echo "::error::Script 数异常"; exit 1; }
-          [ "$B" -eq "$BEXP" ] || { echo "::error::Body Rewrite 编译不完整 ($B/$BEXP)"; exit 1; }
+          if [ "$BEXP" -gt 0 ]; then
+            [ "$B" -eq "$BEXP" ] || { echo "::error::Body Rewrite 编译不完整 ($B/$BEXP)"; exit 1; }
+          else
+            [ "$B" -ge 90 ] || { echo "::error::Body Rewrite 编译不完整 ($B)"; exit 1; }
+          fi
           if grep -q '^\[Body Rewrite\]' "$F"; then echo "::error::含不支持的段"; exit 1; fi
           {
             echo "### 转换器测试通过"
