@@ -98,7 +98,7 @@ jobs:
             echo "::warning::QX 规则源拉取失败，本次跳过"
           fi
 
-          # 合并 deezertidal 的去广告部分（解锁类不并入，见 sync-sr-dz.yml）
+          # 合并 deezertidal 的去广告部分（解锁类单独成模块，不并入去广告）
           if curl -fsSL --retry 3 --retry-delay 5 --max-time 180 -o /tmp/dz.zip \
                "https://github.com/deezertidal/shadowrocket-rules/archive/refs/heads/master.zip" \
              && unzip -q -o /tmp/dz.zip -d /tmp/dz; then
@@ -113,6 +113,8 @@ jobs:
               --report build/dz_unlock.json
             python3 tools/dz_check.py --module dist/unlock.srmodule \
               --min-rule 0 --min-urw 0 --min-script 100 --min-mitm 100
+            # 网络可达性抽查（原先在独立的 sync-sr-dz.yml 里，合并后省一半调度不确定性）
+            python3 tools/health_check.py --module dist/unlock.srmodule --network --sample 5
           else
             echo "::error::deezertidal 拉取失败——它是核心内容（538 条改写 + 63 脚本），不能静默降级"
             exit 1
