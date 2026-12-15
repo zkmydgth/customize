@@ -27,31 +27,34 @@
 ## 二、当前模板内容（v3.3.5）
 
 ### organizeSuccess（入库成功）
-- 标题：媒体标题（音乐附曲序 `#N`）+ 季集/季号 + `已入库`。
-- 纯文本：音乐信息（艺术家/专辑/音质/曲序）；季集 + 分集名 + 播出日期 + 分类；文件数与总大小；规格行（`resource_term` + `videoCodec` + `audioCodec`，`videoCodec` 常已含位深如 `HEVC 10bit`，不再重复输出 `videoBit`）；清理失败提示（`__transferinfo__.cleanup_error`，截断 120）；详情链接。
-- 富文本：海报图；标题行（含季集/分集名/播出日期）；表格「媒体」（类型 + 音乐信息 + 曲序 + 分类 + 规格）与「文件」（文件数 + 大小）；告警行合并 `err_msg` 与清理失败（截断 200）；详情链接。
+- 标题：媒体标题（音乐附曲序 `#N`）+ 季集/季号 + `已入库`；**多集礼包不显示单集标题**（单集才显示，避免 S01E01-E03 只标出首集名）。
+- 纯文本：音乐信息（艺术家/专辑/音质/曲序）；季集 + 分集名 + 播出日期 + 分类；平台中文名；文件数与总大小；规格行（`resource_term` + `videoCodec` + `audioCodec`，`videoCodec` 常已含位深如 `HEVC 10bit`，不再重复输出 `videoBit`）；清理失败提示（`__transferinfo__.cleanup_error`，截断 120）；多来源链接（详情 / TMDB / IMDb / 豆瓣 / Bangumi）；源文件与入库路径；剧情简介（清 HTML、截断 160）。
+- 富文本：图片优先 `backdrop`、否则 `poster`（仅 http(s)）；标题行（含季集/分集名/播出日期）；`compact` 表格「媒体」（类型 + 分类 + 平台 + 音乐信息 + 曲序 + 规格）、「文件」（文件数 + 大小）、「链接」；告警行合并 `err_msg` 与清理失败（截断 200）；`blockquote expandable` 折叠「文件与路径」（`pre/code` 原样保留源文件与入库路径）和「剧情简介」。
 - `file_count` 用 `is not none` 判断，0 也会显示（v3.3.5 语义）。
+- 平台名做中文映射（`CCTV-8`→央视八套、`Tencent Video`→腾讯视频、`Netflix`→网飞等，取前 2 个 `networks`），未知名称原样显示。
 
 ### downloadAdded（开始下载）
 - 标题：优先 `download_episodes`（如 `S01 E01-E03`），退化用 `season_episode` / `season_fmt`；音乐附曲序 `#N`。
-- 纯文本：音乐信息；集号 + 画质 + 编码；来源行（站点/大小/做种/下载/完成，做种 0 仍显示）；促销（`volume_factor` + 剩余免费时间）；H&R（仅 `hit_and_run == "是"` 显示）；标签；发布时间与距今；种子简介（截断 120）；详情链接与种子页面链接。
-- 富文本：标题行（标题/曲序/类型/集号）；表格「媒体」「规格（无值时隐藏）」「来源」（含做种 0、下载、完成、促销、H&R、标签、发布时间）；`details` 折叠种子名称与种子简介（截断 300）；详情链接与种子页面链接。
+- 纯文本：音乐信息；集号 + 画质 + 编码；媒体行（平台/站点/大小/做种 0 仍显示/下载/完成）；促销（`volume_factor` + 剩余免费时间）；H&R（仅 `hit_and_run == "是"` 显示）；标签；发布时间与距今；种子简介（截断 120）；多来源链接（详情 / TMDB / IMDb / 豆瓣 / Bangumi / 种子页面）；剧情简介（清 HTML、截断 160）。
+- 富文本：图片优先 `backdrop`、否则 `poster`；标题行（标题/曲序/类型/集号）；`compact` 表格「媒体」「规格（无值时隐藏）」「来源」（含做种 0、下载、完成、促销、H&R、标签、发布时间）「链接」；`details` 折叠种子名称与种子简介（截断 300）；`blockquote expandable` 折叠剧情简介。
 - 下载历史预览不保存种子页面地址、做种/下载/完成/促销/H&R/标签等字段，预览里走默认值（0/false/空）；这些字段以真实通知或试发为准。
 
 ### subscribeAdded（添加订阅）
 - 标题：媒体标题（音乐附曲序）+ 季号 + `已添加订阅`。
-- 纯文本：评分、季号、音乐艺术家/专辑、发起用户；演员；类型（音乐为字符串数组直接 join，影视取 `genres[].name`）；首播/上映日期、时长、总集数、状态；分类；简介（截断 100）；详情链接。
-- 富文本：海报图；标题行；类型/分类/音乐信息/评分/用户一行；表格「演员」「类型」「信息」（任一有值才出现）；简介引用块；详情链接。
+- 纯文本：评分、季号、平台中文名、音乐艺术家/专辑、发起用户；演员；类型（音乐为字符串数组直接 join，影视取 `genres[].name`）；首播/上映日期、时长、总集数、状态；分类；简介（清 HTML、截断 160）；多来源链接（详情 / TMDB / IMDb / 豆瓣 / Bangumi）。
+- 富文本：图片优先 `backdrop`、否则 `poster`；标题行；类型/分类/平台/音乐信息/评分/用户一行；`compact` 表格「演员」「类型」「信息」「链接」（任一有值才出现）；`blockquote expandable` 折叠简介。
 
 ### subscribeComplete（订阅完成）
 - 标题与富文本页脚使用 `msgstr` 区分「订阅」与「洗版」（`已完成订阅` / `已完成洗版`；页脚 `订阅已完成` / `洗版已完成`），并附季号。
-- 纯文本与富文本：评分、季号、音乐信息、发起用户、演员、类型、总集数/状态、简介（截断 100）、详情链接、海报图。
+- 纯文本与富文本：评分、季号、平台、音乐信息、发起用户、演员、类型、总集数/状态、简介（清 HTML、截断 160）、多来源链接、图片（backdrop 优先）。
 
 ### 编写注意（v3.3.5）
 - **HTML 静态条件分支有上限**：生产校验器会展开富文本中可达的条件分支（上限 128，约相当于 7 个顺序 `{% if %}`）。不要把每个可选行都写成独立 `{% if %}`；用 `{% set x = [ ... ] | select | join(' · ') %}` 先算合并文本，再用表达式内三元（`{{ (' · ' ~ x) if x else '' }}`，输出纯文本，避免拼标签），把标签级 `{% if %}` 留给海报/链接/折叠块等少量结构分支。
 - **自动转义**：富文本表达式输出会被 HTML 转义，不能依赖表达式拼 `<b>` 等标签（会显示为文本）；`H&R` 写在静态文本里要写 `H&amp;R`，写在表达式字符串里写 `H&R` 即可由自动转义处理。
 - **0 值语义**：v3.3.5 保留 `seeders=0`、`file_count=0`、空 `labels`；用 `is not none` 判断是否存在（如 `{% if seeders is not none %}`），否则 0 会被真假判断隐藏。
-- **表格与折叠**：`<table bordered striped><tbody>` 内文本必须放在 `td`/`th` 中；`details` 必须以 `summary` 开头；`a` / `img` 仅接受 http(s) 地址。
+- **表格与折叠**：`<table bordered striped compact><tbody>` 内文本必须放在 `td`/`th` 中；`details` 必须以 `summary` 开头；`blockquote expandable` 用 `pre/code` 可保留换行；`a` / `img` 仅接受 http(s) 地址（模板内先判断 `_img[:7] == 'http://' or _img[:8] == 'https://'`）。
+- **多来源链接**：`_links` 依次收集 `detail_link`（详情）以及由 `tmdbid/imdbid/doubanid/bangumiid`（含 `__mediainfo__` 回退）拼接的 TMDB / IMDb / 豆瓣 / Bangumi 链接，并与 `detail_link` 去重；下载场景追加「种子页面」（`torrent_page_url` 或 `__torrentinfo__.page_url`）。影视 `genres` 可能为对象列表或字符串列表，用 `is mapping` 区分。
+- **图片**：优先 `backdrop`，缺失回退 `poster`，统一用 http(s) 前缀检查后再输出 `<img>`。
 
 ## 三、可用变量（v3.3.5 实测）
 
@@ -61,7 +64,7 @@
 - 种子：`torrent_title` `site_name` `size` `seeders` `volume_factor` `freedate` `hit_and_run`（字符串「是」/「否」）`labels`（空格连接）`description`（已去除 HTML）`pubdate` `torrent_page_url`（下载场景）；`peers` / `grabs` / `date_elapsed` / `page_url` 经 `__torrentinfo__` 读取
 - 整理：`transfer_type` `file_count` `total_size` `err_msg`；`__transferinfo__.cleanup_error`（下载器清理失败原因）
 - 音乐：`artist` `artists` `album` `album_artist` `track` `track_number` `total_tracks` `disc_number` `duration` `isrc` `version` `audio_format` `audio_lossless` `audio_quality` `audio_specs` `bit_depth` `sample_rate` `sample_rate_khz` `bitrate` `bitrate_kbps`
-- 媒体详情（经 `__mediainfo__`）：`genres`（影视 `{id,name}` 列表；音乐为字符串列表）`first_air_date` `release_date` `runtime` `number_of_episodes` `number_of_seasons` `status` `poster_path` `backdrop_path` 等
+- 媒体详情（经 `__mediainfo__`）：`genres`（影视 `{id,name}` 列表；音乐为字符串列表）`networks`（`{id,name}` 列表，用于平台中文名映射）`first_air_date` `release_date` `runtime` `number_of_episodes` `number_of_seasons` `status` `poster_path` `backdrop_path` 等
 - 原始对象：`__meta__` `__mediainfo__` `__torrentinfo__`（含 `page_url` / `peers` / `grabs` / `date_elapsed`）`__transferinfo__` `__episodes_info__`（当前季 `TmdbEpisode` 列表）
 - 调用方附加：`msgstr`（订阅完成：订阅/洗版）、`username`、`current_time`
 
@@ -103,3 +106,4 @@ python3 /config/agent/tools/gh_notification_templates.py push \
 | 2026-10-10 | 删除「版本」行（此前同日曾按要求保留，现按要求移除）：`downloadAdded` / `organizeSuccess` 去掉 `{% if edition %}\n🧾 版本：{{ edition }}{% endif %}` 整行 —— `edition` 的内容已含在质量行（`webSource` + `resource_term` + 编解码）中。其余行、另两个模板均未改动。核验：`config.system.get` 回读逐字节比对（仅少该行，两模板各 62 字符）+ Jinja 渲染实测 |
 | 2026-10-16 | 适配 MoviePilot v3.1.6 的整理成功通知汇总：`organizeSuccess` 的「🎬 本集」行加显示条件 —— **仅当该条通知只含 1 个文件（`file_count == 1`）且 `season_episode` 为单集（不含 `-` 与 `、`）或为空时才显示**；多集汇总（如 `S04 E03-E10`、`S04 E03、E05-E07`）与多文件/整季包（含「集数行只有一集但文件数 > 1」的护栏场景）都不再显示「本集」。其余行与另三个模板均未改动。判定依据：`message` 表历史通知实测（2026-10-10 ~ 10-15）中，整季/多集包均为「已入库 N 个文件 + E01-Exx」形态且都带着「本集」，而单集通知均为「已入库1个文件 + Sxx Exx」。核验：`config.system.describe` 回读与程序生成值逐字节一致（sha256 `ee875d6c…`，1554 → 1660 字符）+ Jinja(`StrictUndefined`) 六场景渲染（单集/无季集信息显示；整季包、多集包、不连续多集、多文件单集行全部隐藏） |
 | 2026-12-15 | 升级 v3.3.5 后全面优化四场景模板：`subscribeComplete` 标题/页脚用 `msgstr` 区分订阅/洗版；四场景补 `detail_link`（下载另补 `torrent_page_url`）；下载标题优先 `download_episodes`，补做种（含 0）/下载/完成/发布时间/H&R/标签/种子简介折叠；入库补海报、分集名与播出日期、清理失败告警（`__transferinfo__.cleanup_error`），规格合并去重（`resource_term` + `videoCodec` + `audioCodec`）；订阅新增/完成补演员、类型、日期、时长、集数、状态、分类、用户；`file_count`/`seeders` 改为 `is not none` 语义。同步更新 JSON 与本文档（补齐 v3.3.4 起的 HTML 富文本三字段结构、v3.3.5 变量表与编写注意） |
+| 2026-12-15 | 借鉴参考实例增强四场景模板：新增平台中文名映射（取前 2 个 `networks`）、图片优先 `backdrop` 否侧回退 `poster`、多来源链接行（详情 / TMDB / IMDb / 豆瓣 / Bangumi，下载另含种子页面，自动去重）、`organizeSuccess` 多集礼包不显示单集标题 + `blockquote expandable` 折叠源文件/入库路径/剧情简介、所有表格加 `compact`；简介统一去标签（`striptags`）截断 160。保留自有约束：`seeders=0`/`file_count=0` 仍用 `is not none` 显示，H&R 仅在 `hit_and_run == '是'` 显示（未采用参考模板的字符串真假判断）。核验：`validate_templates` 静态/HTML 校验 + 12 场景渲染 + `config.system.get` 回读一致 + GitHub API 回读一致 |
