@@ -1,6 +1,6 @@
 {
   "source": "upstream.module",
-  "source_date": "2026-12-18 17:47:31",
+  "source_date": "2026-12-27 17:03:54",
   "kept": {
     "Rule": 2999,
     "Rule.types": {
@@ -26,9 +26,9 @@
       "http-request": 7,
       "http-response": 231
     },
-    "MITM.hostnames": 1052,
+    "MITM.hostnames": 1053,
     "Host": 0,
-    "final": "Rule 2850 / URL Rewrite 619 / Map Local 728 / Script 239 / MITM 1052 hosts"
+    "final": "Rule 2850 / URL Rewrite 619 / Map Local 728 / Script 239 / MITM 1053 hosts"
   },
   "dropped": {
     "General": 1,
@@ -50,7 +50,7 @@
     "并入本地补充 [Map Local] 9 条",
     "本地补充 [Script] 1 条（置顶）",
     "URL Rewrite/Map Local/Script 去重 3 条（1/2/0）",
-    "为 URL Rewrite/Map Local 补全 MITM 域名 99 个",
+    "为 URL Rewrite/Map Local 补全 MITM 域名 96 个",
     "(?>) 原子分组转 (?:) 20 条"
   ],
   "unknown_sections": {},
@@ -65,9 +65,9 @@
     "本地补充(Map Local)": 9,
     "本地补充(Script)": 1,
     "其它段去重": 3,
-    "MITM 补全(改写域名)": 99,
+    "MITM 补全(改写域名)": 96,
     "原子分组转换": 20
   },
   "output": "dist/blockAds.sr.module",
-  "output_bytes": 413786
+  "output_bytes": 413851
 }
